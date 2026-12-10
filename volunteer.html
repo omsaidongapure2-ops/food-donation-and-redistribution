@@ -1,0 +1,148 @@
+
+{% extends "base.html" %}
+
+{% block title %}Volunteer Dashboard | Food Bridge{% endblock %}
+
+{% block content %}
+
+<section class="panel">
+
+    <h2>Volunteer Dashboard</h2>
+
+    <p>
+        Help deliver donated food safely to people in need.
+    </p>
+
+</section>
+
+<!-- Delivery Tasks -->
+<section class="panel">
+
+    <h2>My Delivery Tasks</h2>
+
+    {% if tasks %}
+
+        <div class="grid">
+
+            {% for donation in tasks %}
+
+                <div class="task">
+
+                    <h3>{{ donation.food_name }}</h3>
+
+                    <p>
+                        <strong>Quantity:</strong>
+                        {{ donation.quantity }}
+                    </p>
+
+                    <p>
+                        <strong>Pickup Address:</strong>
+                        {{ donation.pickup_address }}
+                    </p>
+
+                    <p>
+                        <strong>Receiver:</strong>
+                        {{ donation.receiver_name }}
+                    </p>
+
+                    <p>
+                        <strong>Delivery Address:</strong>
+                        {{ donation.receiver_address }},
+                        {{ donation.receiver_city }},
+                        {{ donation.receiver_pincode }}
+                    </p>
+
+                    <p>
+                        <strong>Receiver Phone:</strong>
+                        {{ donation.receiver_phone }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        {{ donation.status }}
+                    </p>
+
+                    <hr>
+
+                    <!-- Accept Delivery -->
+                    {% if donation.status == 'Paid - Ready for Volunteer' %}
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('accept_task', donation_id=donation.id) }}"
+                        >
+
+                            <button type="submit" class="btn">
+                                Accept Delivery
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                    <!-- Start Collection -->
+                    {% if donation.status == 'Assigned' %}
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('start_delivery', donation_id=donation.id) }}"
+                        >
+
+                            <button type="submit" class="btn">
+                                Mark Food as Collected
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                    <!-- Live GPS Tracking -->
+                    {% if donation.status == 'Collected' %}
+
+                        <button
+                            type="button"
+                            class="btn"
+                            data-live-tracking="{{ donation.id }}"
+                        >
+                            Start Live GPS Sharing
+                        </button>
+
+                        <p id="gps-status-{{ donation.id }}">
+                            GPS sharing has not started.
+                        </p>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('complete_delivery', donation_id=donation.id) }}"
+                        >
+
+                            <button type="submit" class="btn btn-secondary">
+                                Mark as Delivered
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                    <!-- Tracking Link -->
+                    <p>
+                        <a href="{{ url_for('tracking_page', donation_id=donation.id) }}">
+                            View Delivery Tracking
+                        </a>
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>No delivery tasks are currently assigned to you.</p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

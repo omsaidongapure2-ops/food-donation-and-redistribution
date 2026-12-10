@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodShare - Home</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      margin: 0;
+      background-color: #f4f6f5;
+      color: #1f2937;
+    }
+    .navbar {
+      background-color: #1e8449;
+      color: #ffffff;
+      padding: 16px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #ffffff;
+    }
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      max-width: 960px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 28px 32px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin-top: 0;
+      color: #1e8449;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 12px;
+      background-color: #1e8449;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+    .btn:hover {
+      background-color: #196f3d;
+    }
+    .alert {
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      background-color: #d1e7dd;
+      color: #0f5132;
+      border: 1px solid #badbcc;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="{{ url_for('index') }}" class="brand">FoodShare</a>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('donor_dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section class="card">
+      <h1>Welcome to FoodShare</h1>
+      <p>Share surplus food quickly with nearby recipients and volunteers.</p>
+      <p><strong>Donations recorded this session:</strong> {{ donations|length }}</p>
+      <a href="{{ url_for('donor_dashboard') }}" class="btn">Open Donor Dashboard</a>
+    </section>
+  </main>
+</body>
+</html>

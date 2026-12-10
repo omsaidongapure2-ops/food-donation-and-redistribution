@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+
+<h2>Admin Dashboard</h2>
+
+<div class="card">
+    <h3>Registered Users</h3>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Role</th>
+        </tr>
+
+        {% for user in users %}
+        <tr>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.phone }}</td>
+            <td>{{ user.role }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="card">
+    <h3>All Donations</h3>
+
+    <table>
+        <tr>
+            <th>Food</th>
+            <th>Distance</th>
+            <th>Fee</th>
+            <th>Payment</th>
+            <th>Status</th>
+        </tr>
+
+        {% for donation in donations %}
+        <tr>
+            <td>{{ donation.food_name }}</td>
+            <td>{{ donation.distance_km or 0 }} km</td>
+            <td>₹{{ "%.2f"|format((donation.transport_fee or 0)/100) }}</td>
+            <td>{{ donation.payment_status }}</td>
+            <td>{{ donation.status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

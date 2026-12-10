@@ -1,0 +1,91 @@
+
+{% extends "base.html" %}
+
+{% block title %}Live Delivery Tracking | Food Bridge{% endblock %}
+
+{% block content %}
+
+<section class="panel">
+
+    <h2>Live Food Delivery Tracking</h2>
+
+    <p>
+        Track the volunteer delivering your donated food.
+    </p>
+
+    <div id="tracking-data"
+         data-donation-id="{{ donation.id }}">
+
+        <div class="task">
+
+            <h3>Donation Details</h3>
+
+            <p>
+                <strong>Food:</strong>
+                {{ donation.food_name }}
+            </p>
+
+            <p>
+                <strong>Quantity:</strong>
+                {{ donation.quantity }}
+            </p>
+
+            <p>
+                <strong>Pickup Address:</strong>
+                {{ donation.pickup_address }}
+            </p>
+
+            <p>
+                <strong>Receiver Address:</strong>
+                {{ donation.receiver_address or 'Not available' }}
+            </p>
+
+            <p>
+                <strong>Delivery Status:</strong>
+                <span id="delivery-status">
+                    {{ donation.status }}
+                </span>
+            </p>
+
+            <p id="location-updated">
+                Waiting for volunteer location...
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Live Map -->
+<section class="panel">
+
+    <h2>Volunteer Live Location</h2>
+
+    <div id="tracking-map"
+         class="map"
+         style="height: 400px; width: 100%;">
+
+    </div>
+
+    <p>
+        The map updates automatically when the volunteer shares GPS coordinates.
+    </p>
+
+</section>
+
+<section class="panel">
+
+    <h3>How Tracking Works</h3>
+
+    <ol>
+        <li>The volunteer accepts the delivery task.</li>
+        <li>The volunteer collects the donated food.</li>
+        <li>The volunteer enables live GPS sharing.</li>
+        <li>The map displays the latest available location.</li>
+        <li>The volunteer marks the delivery as completed.</li>
+    </ol>
+
+</section>
+
+{% endblock %}

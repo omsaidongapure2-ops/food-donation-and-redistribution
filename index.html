@@ -1,0 +1,145 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | Food Bridge{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Food Bridge</h1>
+
+    <h2>Share Food, Spread Happiness</h2>
+
+    <p>
+        A smart food donation and redistribution platform
+        that connects food donors, NGOs and volunteers to
+        reduce food wastage and help people in need.
+    </p>
+
+    <div class="hero-buttons">
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('dashboard') }}" class="btn">
+                Go to Dashboard
+            </a>
+        {% else %}
+            <a href="{{ url_for('register') }}" class="btn">
+                Get Started
+            </a>
+
+            <a href="{{ url_for('login') }}" class="btn btn-secondary">
+                Login
+            </a>
+        {% endif %}
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="panel">
+    <h2>How Food Bridge Works</h2>
+
+    <div class="grid">
+
+        <div class="task">
+            <h3>1. Donate Food</h3>
+            <p>
+                Donors can register and share details about
+                surplus food available for donation.
+            </p>
+        </div>
+
+        <div class="task">
+            <h3>2. Claim Donation</h3>
+            <p>
+                NGOs can view available donations and arrange
+                delivery to people who need food.
+            </p>
+        </div>
+
+        <div class="task">
+            <h3>3. Volunteer Delivery</h3>
+            <p>
+                Volunteers collect food and deliver it to
+                the receiver using live GPS tracking.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Available Donations -->
+<section class="panel">
+    <h2>Available Food Donations</h2>
+
+    {% if active_donations %}
+
+        <div class="grid">
+
+            {% for donation in active_donations %}
+
+                <div class="task">
+
+                    <h3>{{ donation.food_name }}</h3>
+
+                    <p>
+                        <strong>Quantity:</strong>
+                        {{ donation.quantity }}
+                    </p>
+
+                    <p>
+                        <strong>Food Type:</strong>
+                        {{ donation.food_type }}
+                    </p>
+
+                    <p>
+                        <strong>Pickup Address:</strong>
+                        {{ donation.pickup_address }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        {{ donation.status }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>No active food donations available currently.</p>
+
+    {% endif %}
+</section>
+
+<!-- Features -->
+<section class="panel">
+    <h2>Our Features</h2>
+
+    <div class="grid">
+
+        <div class="task">
+            <h3>Food Donation</h3>
+            <p>Easy online food donation registration.</p>
+        </div>
+
+        <div class="task">
+            <h3>Distance-Based Charges</h3>
+            <p>Transportation charges calculated based on delivery distance.</p>
+        </div>
+
+        <div class="task">
+            <h3>Online Payment</h3>
+            <p>Secure transportation payments through Razorpay.</p>
+        </div>
+
+        <div class="task">
+            <h3>Live GPS Tracking</h3>
+            <p>Track volunteer delivery location in real time.</p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

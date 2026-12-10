@@ -1,0 +1,196 @@
+
+{% extends "base.html" %}
+
+{% block title %}Donor Dashboard | Food Bridge{% endblock %}
+
+{% block content %}
+
+<section class="panel">
+
+    <h2>Donor Dashboard</h2>
+
+    <p>Share surplus food and help people in need.</p>
+
+</section>
+
+<!-- Food Donation Form -->
+<section class="panel">
+
+    <h2>Add Food Donation</h2>
+
+    <form method="POST" action="{{ url_for('donor') }}">
+
+        <label for="food_name">Food Name</label>
+
+        <input
+            type="text"
+            id="food_name"
+            name="food_name"
+            placeholder="Example: Rice, Chapati, Vegetables"
+            required
+        >
+
+        <label for="quantity">Food Quantity</label>
+
+        <input
+            type="text"
+            id="quantity"
+            name="quantity"
+            placeholder="Example: 10 plates or 5 kg"
+            required
+        >
+
+        <label for="food_type">Food Type</label>
+
+        <select id="food_type" name="food_type" required>
+            <option value="">Select food type</option>
+            <option value="Freshly Cooked">Freshly Cooked</option>
+            <option value="Packaged">Packaged</option>
+            <option value="Raw Food">Raw Food</option>
+            <option value="Bakery">Bakery</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="expiry_time">Food Expiry Date and Time</label>
+
+        <input
+            type="datetime-local"
+            id="expiry_time"
+            name="expiry_time"
+            required
+        >
+
+        <label for="pickup_address">Food Pickup Address</label>
+
+        <textarea
+            id="pickup_address"
+            name="pickup_address"
+            placeholder="Enter complete pickup address"
+            rows="3"
+            required
+        ></textarea>
+
+        <label>Pickup GPS Location</label>
+
+        <div class="grid">
+
+            <input
+                type="text"
+                name="pickup_lat"
+                placeholder="Latitude"
+                readonly
+                required
+            >
+
+            <input
+                type="text"
+                name="pickup_lng"
+                placeholder="Longitude"
+                readonly
+                required
+            >
+
+        </div>
+
+        <button
+            type="button"
+            id="locate-pickup"
+            class="btn btn-secondary">
+            Locate Pickup
+        </button>
+
+        <p id="pickup-result"></p>
+
+        <label for="description">Additional Description</label>
+
+        <textarea
+            id="description"
+            name="description"
+            placeholder="Enter food details or special instructions"
+            rows="3"
+        ></textarea>
+
+        <button type="submit" class="btn">
+            Submit Food Donation
+        </button>
+
+    </form>
+
+</section>
+
+<!-- Donation History -->
+<section class="panel">
+
+    <h2>My Food Donations</h2>
+
+    {% if donations %}
+
+        <div class="grid">
+
+            {% for donation in donations %}
+
+                <div class="task">
+
+                    <h3>{{ donation.food_name }}</h3>
+
+                    <p>
+                        <strong>Quantity:</strong>
+                        {{ donation.quantity }}
+                    </p>
+
+                    <p>
+                        <strong>Food Type:</strong>
+                        {{ donation.food_type }}
+                    </p>
+
+                    <p>
+                        <strong>Pickup Address:</strong>
+                        {{ donation.pickup_address }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        {{ donation.status }}
+                    </p>
+
+                    {% if donation.transport_fee_paise %}
+
+                        <p>
+                            <strong>Transportation Fee:</strong>
+                            ₹{{ money_rupees(donation.transport_fee_paise) }}
+                        </p>
+
+                    {% endif %}
+
+                    {% if donation.status == 'Awaiting Payment' %}
+
+                        <button
+                            type="button"
+                            class="btn"
+                            data-pay-donation="{{ donation.id }}">
+                            Pay Transportation Fee
+                        </button>
+
+                    {% endif %}
+
+                    <p>
+                        <a href="{{ url_for('tracking_page', donation_id=donation.id) }}">
+                            Track Donation
+                        </a>
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>You have not submitted any donations yet.</p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

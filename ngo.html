@@ -1,0 +1,239 @@
+
+{% extends "base.html" %}
+
+{% block title %}NGO Dashboard | Food Bridge{% endblock %}
+
+{% block content %}
+
+<section class="panel">
+
+    <h2>NGO Dashboard</h2>
+
+    <p>
+        Find available food donations and arrange delivery
+        to people who need food.
+    </p>
+
+</section>
+
+<!-- Available Donations -->
+<section class="panel">
+
+    <h2>Available Food Donations</h2>
+
+    {% if available %}
+
+        <div class="grid">
+
+            {% for donation in available %}
+
+                <div class="task">
+
+                    <h3>{{ donation.food_name }}</h3>
+
+                    <p>
+                        <strong>Quantity:</strong>
+                        {{ donation.quantity }}
+                    </p>
+
+                    <p>
+                        <strong>Food Type:</strong>
+                        {{ donation.food_type }}
+                    </p>
+
+                    <p>
+                        <strong>Pickup Address:</strong>
+                        {{ donation.pickup_address }}
+                    </p>
+
+                    <p>
+                        <strong>Expiry:</strong>
+                        {{ donation.expiry_time }}
+                    </p>
+
+                    <p>
+                        <strong>Description:</strong>
+                        {{ donation.description or 'No additional details' }}
+                    </p>
+
+                    <h3>Claim This Donation</h3>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('claim_donation', donation_id=donation.id) }}"
+                    >
+
+                        <label>Receiver Name</label>
+
+                        <input
+                            type="text"
+                            name="receiver_name"
+                            placeholder="Enter receiver name"
+                            required
+                        >
+
+                        <label>Receiver Phone Number</label>
+
+                        <input
+                            type="tel"
+                            name="receiver_phone"
+                            placeholder="10-digit phone number"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            required
+                        >
+
+                        <label>Receiver Address</label>
+
+                        <textarea
+                            name="receiver_address"
+                            placeholder="Enter complete receiver address"
+                            rows="3"
+                            required
+                        ></textarea>
+
+                        <label>Receiver City</label>
+
+                        <input
+                            type="text"
+                            name="receiver_city"
+                            placeholder="Enter city"
+                            required
+                        >
+
+                        <label>Receiver Pincode</label>
+
+                        <input
+                            type="text"
+                            name="receiver_pincode"
+                            placeholder="Enter 6-digit pincode"
+                            pattern="[0-9]{6}"
+                            maxlength="6"
+                            required
+                        >
+
+                        <label>Receiver GPS Location</label>
+
+                        <div class="grid">
+
+                            <input
+                                type="text"
+                                name="receiver_lat"
+                                placeholder="Latitude"
+                                readonly
+                                required
+                            >
+
+                            <input
+                                type="text"
+                                name="receiver_lng"
+                                placeholder="Longitude"
+                                readonly
+                                required
+                            >
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn btn-secondary geocode-button"
+                        >
+                            Find Receiver Location
+                        </button>
+
+                        <p class="geocode-result"></p>
+
+                        <button type="submit" class="btn">
+                            Claim Donation
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>No available food donations at the moment.</p>
+
+    {% endif %}
+
+</section>
+
+<!-- Claimed Donations -->
+<section class="panel">
+
+    <h2>My Claimed Donations</h2>
+
+    {% if claims %}
+
+        <div class="grid">
+
+            {% for donation in claims %}
+
+                <div class="task">
+
+                    <h3>{{ donation.food_name }}</h3>
+
+                    <p>
+                        <strong>Quantity:</strong>
+                        {{ donation.quantity }}
+                    </p>
+
+                    <p>
+                        <strong>Receiver:</strong>
+                        {{ donation.receiver_name }}
+                    </p>
+
+                    <p>
+                        <strong>Receiver Address:</strong>
+                        {{ donation.receiver_address }},
+                        {{ donation.receiver_city }},
+                        {{ donation.receiver_pincode }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        {{ donation.status }}
+                    </p>
+
+                    {% if donation.transport_fee_paise %}
+
+                        <p>
+                            <strong>Transportation Charge:</strong>
+                            ₹{{ money_rupees(donation.transport_fee_paise) }}
+                        </p>
+
+                    {% endif %}
+
+                    {% if donation.distance_km %}
+
+                        <p>
+                            <strong>Distance:</strong>
+                            {{ donation.distance_km }} km
+                        </p>
+
+                    {% endif %}
+
+                    <a href="{{ url_for('tracking_page', donation_id=donation.id) }}">
+                        Track Delivery
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>You have not claimed any donations yet.</p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+
+{% extends "base.html" %}
+
+{% block title %}Register | Food Bridge{% endblock %}
+
+{% block content %}
+
+<section class="panel narrow">
+
+    <h2>Create Your Account</h2>
+
+    <p>Join Food Bridge and help reduce food wastage.</p>
+
+    <form method="POST" action="{{ url_for('register') }}">
+
+        <label for="name">Full Name / Organization Name</label>
+
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your name"
+            required
+        >
+
+        <label for="email">Email Address</label>
+
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <label for="phone">Mobile Number</label>
+
+        <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="Enter 10-digit mobile number"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            required
+        >
+
+        <label for="password">Password</label>
+
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create a password"
+            minlength="8"
+            required
+        >
+
+        <label for="role">Select Your Role</label>
+
+        <select id="role" name="role" required>
+
+            <option value="">Choose your role</option>
+
+            <option value="donor">Donor</option>
+
+            <option value="ngo">NGO</option>
+
+            <option value="volunteer">Volunteer</option>
+
+        </select>
+
+        <button type="submit" class="btn">
+            Register
+        </button>
+
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="{{ url_for('login') }}">Login here</a>
+    </p>
+
+</section>
+
+{% endblock %}

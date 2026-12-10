@@ -1,0 +1,345 @@
+
+/* ---------------- GLOBAL STYLES ---------------- */
+
+:root {
+    --primary: #147447;
+    --primary-dark: #0d5935;
+    --secondary: #e4eee8;
+    --background: #f5f8f6;
+    --white: #ffffff;
+    --text: #20302a;
+    --muted: #687970;
+    --border: #dce7df;
+    --danger: #dc3545;
+    --success: #198754;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary);
+}
+
+.container {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 20px;
+    min-height: 75vh;
+}
+
+
+/* ---------------- NAVIGATION ---------------- */
+
+.topbar {
+    background: var(--primary);
+    color: var(--white);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand {
+    color: var(--white);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.topbar nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.topbar nav a,
+.topbar nav span {
+    color: var(--white);
+    font-size: 15px;
+}
+
+.topbar nav a:hover {
+    text-decoration: underline;
+}
+
+
+/* ---------------- HERO SECTION ---------------- */
+
+.hero {
+    background: #e2f3e9;
+    padding: 55px 35px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    max-width: 750px;
+    margin-top: 0;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 700px;
+    color: #42574b;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+
+/* ---------------- PANELS AND CARDS ---------------- */
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    margin: 18px 0;
+    box-shadow: 0 3px 12px rgba(21, 61, 37, 0.06);
+}
+
+.panel h2,
+.panel h3 {
+    margin-top: 0;
+}
+
+.grid {
+    display: grid;
+    gap: 18px;
+}
+
+.grid.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid.four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+
+/* ---------------- BUTTONS ---------------- */
+
+.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 7px 5px 7px 0;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+    color: var(--white);
+}
+
+.btn.secondary {
+    background: var(--secondary);
+    color: var(--primary);
+}
+
+.btn.danger {
+    background: var(--danger);
+    color: var(--white);
+}
+
+
+/* ---------------- FORMS ---------------- */
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: 12px 0;
+}
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    padding: 12px;
+    border: 1px solid #cbd8cf;
+    border-radius: 7px;
+    font-size: 15px;
+    background: var(--white);
+    color: var(--text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #a5d8ba;
+    border-color: var(--primary);
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+form {
+    margin-top: 12px;
+}
+
+.narrow {
+    max-width: 520px;
+    margin: 35px auto;
+}
+
+
+/* ---------------- ALERT MESSAGES ---------------- */
+
+.alert {
+    padding: 13px;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+.alert.success {
+    background: #e0f5e8;
+    color: #145c3b;
+}
+
+.alert.danger {
+    background: #fde7e7;
+    color: #9d2020;
+}
+
+.alert.warning {
+    background: #fff1d6;
+    color: #795400;
+}
+
+.alert.info {
+    background: #e5f0ff;
+    color: #174b83;
+}
+
+
+/* ---------------- TABLES ---------------- */
+
+.table-wrap {
+    overflow-x: auto;
+    background: var(--white);
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 13px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+th {
+    background: #eaf3ed;
+}
+
+
+/* ---------------- STATUS AND TEXT ---------------- */
+
+.status {
+    font-weight: bold;
+}
+
+.success-text {
+    color: var(--success);
+    font-weight: bold;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.receiver-form {
+    border-top: 1px solid var(--border);
+    margin-top: 18px;
+    padding-top: 15px;
+}
+
+.task {
+    border-left: 5px solid var(--primary);
+}
+
+
+/* ---------------- MAP ---------------- */
+
+.map {
+    height: 440px;
+    width: 100%;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+
+/* ---------------- FOOTER ---------------- */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    margin-top: 30px;
+}
+
+
+/* ---------------- RESPONSIVE DESIGN ---------------- */
+
+@media (max-width: 750px) {
+
+    .grid.two,
+    .grid.three,
+    .grid.four {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 30px 20px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar nav {
+        gap: 10px;
+    }
+
+    .container {
+        padding: 0 12px;
+    }
+}
